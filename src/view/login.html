@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title> HaynesPro WorkshopData Car Edition </title>
+    <style>
+        body {
+            width: 400px;
+            height: 400px;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        form {
+            border: 3px solid #f1f1f1;
+        }
+    </style>
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/fonts_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/js/jquery-ui-1.11.4.custom/jquery-ui.css"
+          rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/special_effects_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/vurig_style_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/added_style_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/tablets_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" href="https://www.workshopdata.com/touch/css/featherlight_25.4.1-R0.css" rel="stylesheet">
+    <link type="text/css" rel="stylesheet" href="https://www.workshopdata.com/touch/css/font-awesome.min_25.4.1-R0.css">
+    <link type="text/css" rel="stylesheet" href="../css/haynes.css">
+
+    <link rel="icon" type="image/ico" href="https://www.workshopdata.com/touch/img/favicon.ico">
+    <style>
+        .lineoutLogin {
+            max-width: 500px !important;
+            width: 500px !important;
+            border: 1px solid #f5f5f5 !important;
+        }
+
+        .left {
+            border-right: none !important;
+        }
+
+        .lineoutLogin .left, .lineoutLogin .right {
+            height: auto !important;
+        }
+
+        body {
+            min-width: 400px !important;
+            max-height: 399px !important;
+            height: 399px !important;
+            min-height: 399px !important;
+            width: 400px !important;
+            max-width: 400px !important;
+        }
+
+        html, body {
+            background: #f5f5f5 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<section id="content">
+    <section class="errorLogin" style="left: 47px!important;width: 300px!important; display: none;">
+        <p id="errorMessage"><span class="loginWarning">!</span>Lütfen geçerli bir kullanıcı adı ve şifresi kombinasyonu
+            giriniz.</p>
+    </section>
+
+
+    <div id="loginContent" class="lineoutLogin">
+        <div class="left">
+            <form id="loginForm" action="#" method="POST">
+                <fieldset>
+                    <label>Oturum açma adı:</label>
+                    <input type="text" name="username" id="username" autocapitalize="off" value="ebubekir">
+                </fieldset>
+                <fieldset>
+                    <label>Şifre</label>
+                    <input type="password" name="password" id="password" autocapitalize="off" value="ebubekir123">
+                </fieldset>
+                <fieldset class="rememberCheck">
+                    <input type="checkbox" id="remember" name="savePassword"> <label for="remember">Oturumumu açık tut</label>
+                    <button class="button" type="submit" name="submit">Giriş</button>
+                </fieldset>
+                <input type="hidden" name="_csrf" value="c4f5ed79-ff88-474b-afde-99f9a2d9cc74">
+            </form>
+            <div class="disclaimerPart">
+                HaynesPro WorkshopData Car Edition Verilerinin doğru ve tam olduğundan emin olmak için her türlü çaba
+                gösterilse de, yasa tarafından dışlanamayacak durumların dışında verinin hataları veya bozuklukları
+                nedeniyle oluşan herhangi bir zarar, kayıp veya yaralanma ile ilgili sorumluluk kabul. Hiç bir koşulda
+                şirketin , distribütörlerinin ve acentelerinin sorumluluğu HaynesPro WorkshopData Car Edition için
+                ödediğiniz bedeli geçemez.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<script>
+    document.getElementById('username').autofocus = true
+    document.getElementById('username').focus();
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const data = {
+            username: document.getElementById('username').value,
+            password: document.getElementById('password').value
+        };
+
+
+        console.log(data)
+
+        const result = await window.api.submitLogin(data);
+
+        const errorLogin = document.querySelector('.errorLogin');
+        const errorMessage = document.getElementById('errorMessage');
+        const loginContent = document.getElementById('loginContent');
+
+        if (!result.success) {
+            errorLogin.style.display = 'block';
+            errorMessage.innerHTML = '<span class="loginWarning">!</span>' + result.message;
+            loginContent.style.paddingTop = '50px';
+        }
+    });
+</script>
+</body>
+</html>
